@@ -1,5 +1,5 @@
 from odoo import models, fields, api
-from odoo.exceptions import ValidationError
+from odoo.exceptions import ValidationError, UserError
 
 
 class PrintOrder(models.Model):
@@ -93,6 +93,13 @@ class PrintOrder(models.Model):
         store=True,
     )
 
+    sale_order_id = fields.Many2one(
+        comodel_name='sale.order',
+        string='Sales Order',
+        readonly=True,
+        copy=False,
+    )
+
     state = fields.Selection(
         selection=[
             ('draft', 'Draft'),
@@ -132,6 +139,75 @@ class PrintOrder(models.Model):
                     'type': 'notification',
                 }
             }
+    def action_create_sale_order(self):
+        self.ensure_one()
+
+        if self.sale_order_id:
+            sale_order = self.sale_order_id
+
+        else:
+            if not self.customer_id:
+                raise UserError(
+                    'Please select a customer before creating a Sales Order.'
+                )
+
+            if not self.product_id:
+                raise UserError(
+                    'Please select a printing product before creating a Sales Order.'
+                )
+
+            if self.quantity <= 0:
+                raise UserError(
+                    'Quantity must be greater than zero.'
+                )
+
+            if self.unit_price <= 0:
+                raise UserError(
+                    'Please enter a valid price per copy before creating a Sales Order.'
+                )
+
+            pricelist = self.env['product.pricelist'].search([
+                ('currency_id', '=', self.currency_id.id),
+                ('company_id', 'in', [False, self.company_id.id]),
+            ], limit=1)
+
+            if not pricelist:
+                raise UserError(
+                    'No Sales Pricelist was found for your company currency. '
+                    'Please configure a matching pricelist first.'
+                )
+
+            sale_order = self.env['sale.order'].with_company(
+                self.company_id
+            ).create({
+                'partner_id': self.customer_id.id,
+                'company_id': self.company_id.id,
+                'pricelist_id': pricelist.id,
+
+                'order_line': [
+                    (0, 0, {
+                        'product_id': self.product_id.id,
+                        'name': (
+                            f'{self.product_id.display_name} - '
+                            f'Printing Order {self.name}'
+                        ),
+                        'product_uom_qty': self.quantity,
+                        'product_uom_id': self.product_id.uom_id.id,
+                        'price_unit': self.unit_price,
+                    })
+                ],
+            })
+
+            self.sale_order_id = sale_order.id
+
+        return {
+            'type': 'ir.actions.act_window',
+            'name': 'Sales Order',
+            'res_model': 'sale.order',
+            'view_mode': 'form',
+            'res_id': sale_order.id,
+            'target': 'current',
+        }
 
     @api.model_create_multi
     def create(self, vals_list):

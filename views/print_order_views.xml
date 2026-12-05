@@ -15,6 +15,7 @@
                 <field name="state"/>
                 <field name="currency_id" column_invisible="True"/>
                 <field name="total_price"/>
+                <field name="sale_order_id"/>
             </list>
         </field>
     </record>
@@ -26,7 +27,14 @@
         <field name="arch" type="xml">
             <form string="Printing Order">
                 <header>
-                    <field name="state" widget="statusbar"/>
+                        <button
+                            name="action_create_sale_order"
+                            type="object"
+                            string="Create Sales Order"
+                            class="btn-primary"
+                        />
+
+                        <field name="state" widget="statusbar"/>
                 </header>
                 <sheet>
                     <field name="currency_id" invisible="True"/>
@@ -67,6 +75,12 @@
                             <group>
                                 <field name="unit_price"/>
                                 <field name="total_price" readonly="True"/>
+                            </group>
+                        </page>
+
+                        <page string="Sales">
+                            <group>
+                                <field name="sale_order_id" readonly="True"/>
                             </group>
                         </page>
                     </notebook>
