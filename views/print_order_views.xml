@@ -13,6 +13,8 @@
                 <field name="paper_gsm"/>
                 <field name="quantity"/>
                 <field name="state"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="total_price"/>
             </list>
         </field>
     </record>
@@ -27,6 +29,7 @@
                     <field name="state" widget="statusbar"/>
                 </header>
                 <sheet>
+                    <field name="currency_id" invisible="True"/>
                     <div class="oe_title">
                         <h1>
                             <field name="name"/>
@@ -58,6 +61,13 @@
 
                         <page string="Specifications">
                             <field name="specifications"/>
+                        </page>
+
+                        <page string="Price Details">
+                            <group>
+                                <field name="unit_price"/>
+                                <field name="total_price" readonly="True"/>
+                            </group>
                         </page>
                     </notebook>
                 </sheet>

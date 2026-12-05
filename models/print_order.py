@@ -64,6 +64,35 @@ class PrintOrder(models.Model):
         help='Paper weight in grams per square metre (GSM).',
     )
 
+    company_id = fields.Many2one(
+        comodel_name='res.company',
+        string='Company',
+        required=True,
+        default=lambda self: self.env.company,
+        readonly=True,
+    )
+
+    currency_id = fields.Many2one(
+        comodel_name='res.currency',
+        string='Currency',
+        related='company_id.currency_id',
+        store=True,
+        readonly=True,
+    )
+
+    unit_price = fields.Monetary(
+        string='Price Per Copy',
+        currency_field='currency_id',
+        default=0.0,
+    )
+
+    total_price = fields.Monetary(
+        string='Total Price',
+        currency_field='currency_id',
+        compute='_compute_total_price',
+        store=True,
+    )
+
     state = fields.Selection(
         selection=[
             ('draft', 'Draft'),
@@ -77,6 +106,13 @@ class PrintOrder(models.Model):
         required=True,
         readonly=True,
     )
+
+    @api.depends('quantity', 'unit_price')
+    def _compute_total_price(self):
+        for record in self:
+            record.total_price = (
+                record.quantity * record.unit_price
+            )
 
     @api.constrains('quantity')
     def _check_quantity(self):
