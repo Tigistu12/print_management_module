@@ -15,13 +15,13 @@ class PrintOrder(models.Model):
     )
 
     customer_id = fields.Many2one(
-        'res.partner',
+        comodel_name='res.partner',
         string='Customer',
         required=True,
     )
 
     product_id = fields.Many2one(
-        'product.product',
+        comodel_name='product.product',
         string='Printing Product',
         required=True,
     )
@@ -34,6 +34,34 @@ class PrintOrder(models.Model):
 
     specifications = fields.Text(
         string='Printing Specifications',
+    )
+
+    printing_type = fields.Selection(
+        selection=[
+            ('magazine', 'Magazine'),
+            ('notebook', 'Notebook'),
+            ('receipt_book', 'Receipt Book'),
+            ('poster', 'Poster'),
+        ],
+        string='Printing Type',
+        help='Select the type of printing job.',
+    )
+
+    paper_size = fields.Selection(
+        selection=[
+            ('a4', 'A4'),
+            ('a3', 'A3'),
+            ('a5', 'A5'),
+            ('custom', 'Custom'),
+        ],
+        string='Paper Size',
+        help='Select the paper size required for this order.',
+    )
+
+    paper_gsm = fields.Float(
+        string='Paper GSM',
+        default=80.0,
+        help='Paper weight in grams per square metre (GSM).',
     )
 
     state = fields.Selection(

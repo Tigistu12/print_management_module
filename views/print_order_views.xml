@@ -8,6 +8,9 @@
                 <field name="name"/>
                 <field name="customer_id"/>
                 <field name="product_id"/>
+                <field name="printing_type"/>
+                <field name="paper_size"/>
+                <field name="paper_gsm"/>
                 <field name="quantity"/>
                 <field name="state"/>
             </list>
@@ -41,6 +44,18 @@
                     </group>
 
                     <notebook>
+                        <page string="Printing Details">
+                            <group>
+                                <group>
+                                    <field name="printing_type"/>
+                                    <field name="paper_size"/>
+                                </group>
+                                <group>
+                                    <field name="paper_gsm"/>
+                                </group>
+                            </group>
+                        </page>
+
                         <page string="Specifications">
                             <field name="specifications"/>
                         </page>
