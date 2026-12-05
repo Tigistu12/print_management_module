@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <menuitem
+        id="menu_print_management_root"
+        name="Print Management"
+        sequence="10"
+    />
+
+    <menuitem
+        id="menu_print_management_orders"
+        name="Printing Orders"
+        parent="menu_print_management_root"
+        action="action_print_management_orders"
+        sequence="10"
+    />
+</odoo>
