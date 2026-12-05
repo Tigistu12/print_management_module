@@ -1,4 +1,5 @@
 from odoo import models, fields, api
+from odoo.exceptions import ValidationError
 
 
 class PrintOrder(models.Model):
@@ -10,6 +11,7 @@ class PrintOrder(models.Model):
         required=True,
         default='New',
         copy=False,
+        readonly=True,
     )
 
     customer_id = fields.Many2one(
@@ -45,7 +47,27 @@ class PrintOrder(models.Model):
         string='Status',
         default='draft',
         required=True,
+        readonly=True,
     )
+
+    @api.constrains('quantity')
+    def _check_quantity(self):
+        for record in self:
+            if record.quantity <= 0:
+                raise ValidationError(
+                    'Printing order quantity must be greater than zero.'
+                )
+
+    @api.onchange('quantity')
+    def _onchange_quantity(self):
+        if self.quantity and self.quantity <= 0:
+            return {
+                'warning': {
+                    'title': 'Invalid Quantity',
+                    'message': 'Please enter a quantity greater than zero.',
+                    'type': 'notification',
+                }
+            }
 
     @api.model_create_multi
     def create(self, vals_list):
@@ -56,5 +78,3 @@ class PrintOrder(models.Model):
                 ) or 'New'
 
         return super().create(vals_list)
-
-
