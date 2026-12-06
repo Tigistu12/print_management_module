@@ -1,9 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <odoo>
+
     <menuitem
         id="menu_print_management_root"
         name="Print Management"
         sequence="10"
+    />
+
+    <menuitem
+        id="menu_print_management_dashboard"
+        name="Dashboard"
+        parent="menu_print_management_root"
+        action="action_print_management_dashboard"
+        sequence="5"
     />
 
     <menuitem
@@ -21,4 +30,28 @@
         action="action_print_production"
         sequence="20"
     />
+
+    <menuitem
+        id="menu_print_management_reporting"
+        name="Reporting"
+        parent="menu_print_management_root"
+        sequence="30"
+    />
+
+    <menuitem
+        id="menu_print_order_analysis"
+        name="Printing Order Analysis"
+        parent="menu_print_management_reporting"
+        action="action_print_order_analysis"
+        sequence="10"
+    />
+
+    <menuitem
+        id="menu_print_production_analysis"
+        name="Production Analysis"
+        parent="menu_print_management_reporting"
+        action="action_print_production_analysis"
+        sequence="20"
+    />
+
 </odoo>

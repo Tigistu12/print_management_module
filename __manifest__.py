@@ -24,6 +24,8 @@
         'security/ir.model.access.csv',
         'views/print_order_views.xml',
         'views/production_views.xml',
+        'views/reporting_views.xml',
+        'report/print_reports.xml',
         'views/menus.xml',
     ],
 

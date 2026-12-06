@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- Printing Order Graph -->
+    <record id="view_print_order_graph" model="ir.ui.view">
+        <field name="name">print.management.order.graph</field>
+        <field name="model">print.management.order</field>
+        <field name="arch" type="xml">
+            <graph string="Printing Order Analysis" type="bar">
+                <field name="printing_type"/>
+                <field name="total_price" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- Printing Order Pivot -->
+    <record id="view_print_order_pivot" model="ir.ui.view">
+        <field name="name">print.management.order.pivot</field>
+        <field name="model">print.management.order</field>
+        <field name="arch" type="xml">
+            <pivot string="Printing Order Analysis">
+                <field name="printing_type" type="row"/>
+                <field name="state" type="col"/>
+                <field name="quantity" type="measure"/>
+                <field name="total_price" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- Production Graph -->
+    <record id="view_print_production_graph" model="ir.ui.view">
+        <field name="name">print.management.production.graph</field>
+        <field name="model">print.management.production</field>
+        <field name="arch" type="xml">
+            <graph string="Production Analysis" type="bar">
+                <field name="state"/>
+                <field name="quantity" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- Production Pivot -->
+    <record id="view_print_production_pivot" model="ir.ui.view">
+        <field name="name">print.management.production.pivot</field>
+        <field name="model">print.management.production</field>
+        <field name="arch" type="xml">
+            <pivot string="Production Analysis">
+                <field name="state" type="row"/>
+                <field name="product_id" type="row"/>
+                <field name="quantity" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- Printing Order Analysis Action -->
+    <record id="action_print_order_analysis" model="ir.actions.act_window">
+        <field name="name">Printing Order Analysis</field>
+        <field name="res_model">print.management.order</field>
+        <field name="view_mode">graph,pivot,list</field>
+    </record>
+
+    <!-- Production Analysis Action -->
+    <record id="action_print_production_analysis" model="ir.actions.act_window">
+        <field name="name">Production Analysis</field>
+        <field name="res_model">print.management.production</field>
+        <field name="view_mode">graph,pivot,list</field>
+    </record>
+
+    <!-- Dashboard Action -->
+    <record id="action_print_management_dashboard" model="ir.actions.act_window">
+        <field name="name">Dashboard</field>
+        <field name="res_model">print.management.order</field>
+        <field name="view_mode">graph,pivot,list</field>
+    </record>
+
+</odoo>

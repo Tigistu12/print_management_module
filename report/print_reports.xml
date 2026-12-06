@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- Printing Order PDF Report Action -->
+    <record id="action_report_print_order" model="ir.actions.report">
+        <field name="name">Printing Order Report</field>
+        <field name="model">print.management.order</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">print_management.report_print_order</field>
+        <field name="report_file">print_management.report_print_order</field>
+        <field name="binding_model_id" ref="model_print_management_order"/>
+        <field name="binding_type">report</field>
+        <field name="binding_view_types">form,list</field>
+    </record>
+
+    <!-- Printing Order PDF Template -->
+    <template id="report_print_order">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>Printing Order Report</h2>
+
+                        <table class="table table-sm table-bordered">
+                            <tr>
+                                <th>Order Reference</th>
+                                <td><span t-field="o.name"/></td>
+                            </tr>
+                            <tr>
+                                <th>Customer</th>
+                                <td><span t-field="o.customer_id"/></td>
+                            </tr>
+                            <tr>
+                                <th>Printing Product</th>
+                                <td><span t-field="o.product_id"/></td>
+                            </tr>
+                            <tr>
+                                <th>Printing Type</th>
+                                <td><span t-field="o.printing_type"/></td>
+                            </tr>
+                            <tr>
+                                <th>Paper Size</th>
+                                <td><span t-field="o.paper_size"/></td>
+                            </tr>
+                            <tr>
+                                <th>Paper GSM</th>
+                                <td><span t-field="o.paper_gsm"/> GSM</td>
+                            </tr>
+                            <tr>
+                                <th>Quantity</th>
+                                <td><span t-field="o.quantity"/></td>
+                            </tr>
+                            <tr>
+                                <th>Price Per Copy</th>
+                                <td><span t-field="o.unit_price"/></td>
+                            </tr>
+                            <tr>
+                                <th>Total Price</th>
+                                <td><strong><span t-field="o.total_price"/></strong></td>
+                            </tr>
+                            <tr>
+                                <th>Order Status</th>
+                                <td><span t-field="o.state"/></td>
+                            </tr>
+                        </table>
+
+                        <h4>Printing Specifications</h4>
+                        <p t-field="o.specifications"/>
+
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <!-- Production PDF Report Action -->
+    <record id="action_report_print_production" model="ir.actions.report">
+        <field name="name">Production Report</field>
+        <field name="model">print.management.production</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">print_management.report_print_production</field>
+        <field name="report_file">print_management.report_print_production</field>
+        <field name="binding_model_id" ref="model_print_management_production"/>
+        <field name="binding_type">report</field>
+        <field name="binding_view_types">form,list</field>
+    </record>
+
+    <!-- Production PDF Template -->
+    <template id="report_print_production">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>Printing Production Report</h2>
+
+                        <table class="table table-sm table-bordered">
+                            <tr>
+                                <th>Production Reference</th>
+                                <td><span t-field="o.name"/></td>
+                            </tr>
+                            <tr>
+                                <th>Printing Order</th>
+                                <td><span t-field="o.order_id"/></td>
+                            </tr>
+                            <tr>
+                                <th>Sales Order</th>
+                                <td><span t-field="o.sale_order_id"/></td>
+                            </tr>
+                            <tr>
+                                <th>Customer</th>
+                                <td><span t-field="o.customer_id"/></td>
+                            </tr>
+                            <tr>
+                                <th>Printing Product</th>
+                                <td><span t-field="o.product_id"/></td>
+                            </tr>
+                            <tr>
+                                <th>Production Quantity</th>
+                                <td><span t-field="o.quantity"/></td>
+                            </tr>
+                            <tr>
+                                <th>Production Status</th>
+                                <td><span t-field="o.state"/></td>
+                            </tr>
+                            <tr>
+                                <th>Start Date</th>
+                                <td><span t-field="o.start_date"/></td>
+                            </tr>
+                            <tr>
+                                <th>Completion Date</th>
+                                <td><span t-field="o.completion_date"/></td>
+                            </tr>
+                        </table>
+
+                        <h4>Production Notes</h4>
+                        <p t-field="o.notes"/>
+
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+</odoo>
