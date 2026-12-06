@@ -23,6 +23,7 @@
         'data/print_sequence.xml',
         'security/ir.model.access.csv',
         'views/print_order_views.xml',
+        'views/production_views.xml',
         'views/menus.xml',
     ],
 

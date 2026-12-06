@@ -13,4 +13,12 @@
         action="action_print_management_orders"
         sequence="10"
     />
+
+    <menuitem
+        id="menu_print_management_production"
+        name="Production"
+        parent="menu_print_management_root"
+        action="action_print_production"
+        sequence="20"
+    />
 </odoo>

@@ -27,14 +27,22 @@
         <field name="arch" type="xml">
             <form string="Printing Order">
                 <header>
-                        <button
-                            name="action_create_sale_order"
-                            type="object"
-                            string="Create Sales Order"
-                            class="btn-primary"
-                        />
+                    <button
+                        name="action_create_sale_order"
+                        type="object"
+                        string="Create Sales Order"
+                        class="btn-primary"
+                        invisible="sale_order_id"
+                    />
 
-                        <field name="state" widget="statusbar"/>
+                    <button
+                        name="action_start_production"
+                        type="object"
+                        string="Start Production"
+                        class="btn-primary"
+                        invisible="not sale_order_id or production_id"
+                    />
+                    <field name="state" widget="statusbar"/>
                 </header>
                 <sheet>
                     <field name="currency_id" invisible="True"/>
@@ -81,6 +89,12 @@
                         <page string="Sales">
                             <group>
                                 <field name="sale_order_id" readonly="True"/>
+                            </group>
+                        </page>
+
+                        <page string="Production">
+                            <group>
+                                <field name="production_id" readonly="True"/>
                             </group>
                         </page>
                     </notebook>

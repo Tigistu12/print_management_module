@@ -100,6 +100,13 @@ class PrintOrder(models.Model):
         copy=False,
     )
 
+    production_id = fields.Many2one(
+        comodel_name='print.management.production',
+        string='Production Order',
+        readonly=True,
+        copy=False,
+    )
+
     state = fields.Selection(
         selection=[
             ('draft', 'Draft'),
@@ -206,6 +213,40 @@ class PrintOrder(models.Model):
             'res_model': 'sale.order',
             'view_mode': 'form',
             'res_id': sale_order.id,
+            'target': 'current',
+        }
+
+    def action_start_production(self):
+        self.ensure_one()
+
+        if not self.sale_order_id:
+            raise UserError(
+                'Please create a Sales Order first.'
+            )
+
+        if self.sale_order_id.state != 'sale':
+            raise UserError(
+                'Please confirm the Sales Order before starting production.'
+            )
+
+        if self.production_id:
+            production = self.production_id
+
+        else:
+            production = self.env[
+                'print.management.production'
+            ].create({
+                'order_id': self.id,
+            })
+
+            self.production_id = production.id
+
+        return {
+            'type': 'ir.actions.act_window',
+            'name': 'Printing Production',
+            'res_model': 'print.management.production',
+            'view_mode': 'form',
+            'res_id': production.id,
             'target': 'current',
         }
 

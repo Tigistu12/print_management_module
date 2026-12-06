@@ -7,4 +7,12 @@
         <field name="padding">5</field>
         <field name="number_increment">1</field>
     </record>
+
+    <record id="seq_print_management_production" model="ir.sequence">
+        <field name="name">Printing Production Sequence</field>
+        <field name="code">print.management.production</field>
+        <field name="prefix">PROD/</field>
+        <field name="padding">5</field>
+        <field name="number_increment">1</field>
+    </record>
 </odoo>
