@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- Print Management Module Category -->
+    <record id="module_category_print_management" model="ir.module.category">
+        <field name="name">Print Management</field>
+        <field name="description">
+            User access groups for the Print Management application.
+        </field>
+        <field name="sequence">30</field>
+    </record>
+
+    <!-- Print Management Privilege -->
+    <record id="privilege_print_management" model="res.groups.privilege">
+        <field name="name">Print Management Roles</field>
+        <field name="category_id" ref="module_category_print_management"/>
+        <field name="sequence">10</field>
+    </record>
+
+    <!-- Print Manager -->
+    <record id="group_print_manager" model="res.groups">
+        <field name="name">Print Manager</field>
+        <field name="privilege_id" ref="privilege_print_management"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <!-- Reception User -->
+    <record id="group_print_reception" model="res.groups">
+        <field name="name">Print Reception</field>
+        <field name="privilege_id" ref="privilege_print_management"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <!-- Design User -->
+    <record id="group_print_designer" model="res.groups">
+        <field name="name">Print Designer</field>
+        <field name="privilege_id" ref="privilege_print_management"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <!-- Production Manager -->
+    <record id="group_print_production_manager" model="res.groups">
+        <field name="name">Print Production Manager</field>
+        <field name="privilege_id" ref="privilege_print_management"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <!-- Production Worker -->
+    <record id="group_print_worker" model="res.groups">
+        <field name="name">Print Production Worker</field>
+        <field name="privilege_id" ref="privilege_print_management"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+</odoo>

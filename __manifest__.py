@@ -9,6 +9,7 @@
         Manage printing orders from creation to production.
         Calculate printing prices and create sales orders.
         Track production activities and generate reports.
+        Manage user roles and access permissions.
     """,
     'category': 'Sales',
     'author': 'Tigistu Shewangzaw',
@@ -20,6 +21,7 @@
     ],
 
     'data': [
+        'security/groups.xml',
         'data/print_sequence.xml',
         'security/ir.model.access.csv',
         'views/print_order_views.xml',
