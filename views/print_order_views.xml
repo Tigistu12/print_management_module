@@ -1,30 +1,31 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <odoo>
 
-    <!-- Printing Order List View -->
+    <!-- Printing Order List -->
     <record id="view_print_management_order_list" model="ir.ui.view">
         <field name="name">print.management.order.list</field>
         <field name="model">print.management.order</field>
         <field name="arch" type="xml">
             <list string="Printing Orders">
                 <field name="name"/>
+                <field name="order_date"/>
                 <field name="customer_id"/>
                 <field name="product_id"/>
                 <field name="printing_type"/>
                 <field name="paper_size"/>
                 <field name="paper_gsm"/>
                 <field name="quantity"/>
+                <field name="unit_price"/>
                 <field name="total_price"/>
                 <field name="amount_paid"/>
                 <field name="balance_due"/>
                 <field name="payment_status"/>
                 <field name="state"/>
-                <field name="sale_order_id"/>
             </list>
         </field>
     </record>
 
-    <!-- Printing Order Form View -->
+    <!-- Printing Order Form -->
     <record id="view_print_management_order_form" model="ir.ui.view">
         <field name="name">print.management.order.form</field>
         <field name="model">print.management.order</field>
@@ -33,115 +34,101 @@
 
                 <header>
 
-                    <!-- Quotation -->
-                    <button
-                        name="action_create_sale_order"
-                        type="object"
-                        string="Create Quotation"
-                        class="btn-primary"
-                        invisible="sale_order_id"
-                    />
+                    <button name="action_create_sale_order"
+                            type="object"
+                            string="Create Quotation"
+                            class="btn-primary"
+                            invisible="sale_order_id or state == 'cancelled'"/>
 
-                    <!-- Confirm Sales Order -->
-                    <button
-                        name="action_confirm_sale_order"
-                        type="object"
-                        string="Confirm Order"
-                        class="btn-primary"
-                        invisible="not sale_order_id or state != 'quoted'"
-                    />
+                    <button name="action_confirm_sale_order"
+                            type="object"
+                            string="Confirm Quotation"
+                            class="btn-primary"
+                            invisible="not sale_order_id or state != 'quoted'"/>
 
-                    <!-- Design Workflow -->
-                    <button
-                        name="action_start_design"
-                        type="object"
-                        string="Start Design"
-                        class="btn-primary"
-                        invisible="state != 'confirmed'"
-                    />
+                    <button name="action_start_design"
+                            type="object"
+                            string="Start Design"
+                            invisible="state != 'confirmed'"/>
 
-                    <button
-                        name="action_approve_design"
-                        type="object"
-                        string="Approve Design"
-                        class="btn-primary"
-                        invisible="state != 'design' or design_status == 'approved'"
-                    />
+                    <button name="action_approve_design"
+                            type="object"
+                            string="Approve Design"
+                            class="btn-primary"
+                            invisible="state != 'design'"/>
 
-                    <button
-                        name="action_request_design_revision"
-                        type="object"
-                        string="Request Revision"
-                        invisible="state != 'design' or design_status == 'revision'"
-                    />
+                    <button name="action_request_design_revision"
+                            type="object"
+                            string="Request Revision"
+                            invisible="state != 'design'"/>
 
-                    <!-- Production -->
-                    <button
-                        name="action_start_production"
-                        type="object"
-                        string="Start Production"
-                        class="btn-primary"
-                        invisible="state != 'design_approved' or production_id"
-                    />
+                    <button name="action_start_production"
+                            type="object"
+                            string="Start Production"
+                            class="btn-primary"
+                            invisible="state != 'design_approved'"/>
 
-                    <!-- Handover -->
-                    <button
-                        name="action_handover"
-                        type="object"
-                        string="Handover to Reception"
-                        class="btn-primary"
-                        invisible="state != 'ready_handover'"
-                    />
+                    <button name="action_mark_ready_handover"
+                            type="object"
+                            string="Mark Ready"
+                            class="btn-primary"
+                            invisible="state != 'in_production'"/>
 
-                    <!-- Delivery -->
-                    <button
-                        name="action_deliver"
-                        type="object"
-                        string="Deliver to Customer"
-                        class="btn-primary"
-                        invisible="state != 'handed_over'"
-                    />
+                    <button name="action_handover"
+                            type="object"
+                            string="Hand Over"
+                            invisible="state != 'ready_handover'"/>
 
-                    <!-- Cancel -->
-                    <button
-                        name="action_cancel_order"
-                        type="object"
-                        string="Cancel Order"
-                        invisible="state in ['delivered', 'cancelled']"
-                        confirm="Are you sure you want to cancel this printing order?"
-                    />
+                    <button name="action_deliver"
+                            type="object"
+                            string="Deliver"
+                            class="btn-primary"
+                            invisible="state != 'handed_over'"/>
 
-                    <field
-                        name="state"
-                        widget="statusbar"
-                        statusbar_visible="draft,quoted,confirmed,design,design_approved,in_production,ready_handover,handed_over,delivered"
-                    />
+                    <button name="action_cancel"
+                            type="object"
+                            string="Cancel"
+                            invisible="state in ('delivered', 'cancelled')"/>
+
+                    <button name="action_reset_to_draft"
+                            type="object"
+                            string="Reset to Draft"
+                            invisible="state != 'cancelled'"/>
+
+                    <field name="state"
+                           widget="statusbar"
+                           statusbar_visible="draft,quoted,confirmed,design,design_approved,in_production,ready_handover,handed_over,delivered"/>
 
                 </header>
 
                 <sheet>
 
-                    <field name="currency_id" invisible="True"/>
+                    <div class="oe_button_box" name="button_box">
+                    </div>
 
                     <div class="oe_title">
+                        <label for="name"/>
                         <h1>
                             <field name="name"/>
                         </h1>
                     </div>
 
-                    <!-- Main Order Information -->
                     <group>
                         <group string="Customer Information">
                             <field name="customer_id"/>
                             <field name="product_id"/>
-                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="order_date"/>
+                            <field name="company_id"
+                                   groups="base.group_multi_company"/>
+                            <field name="currency_id" invisible="1"/>
                         </group>
 
                         <group string="Order Information">
-                            <field name="quantity"/>
                             <field name="printing_type"/>
                             <field name="paper_size"/>
                             <field name="paper_gsm"/>
+                            <field name="quantity"/>
+                            <field name="description"/>
                         </group>
                     </group>
 
@@ -150,16 +137,46 @@
                         <!-- Printing Specifications -->
                         <page string="Specifications">
                             <group>
-                                <field name="specifications"/>
+                                <group string="Paper Dimensions">
+                                    <field name="paper_width_mm"/>
+                                    <field name="paper_height_mm"/>
+                                </group>
+
+                                <group string="Printing Options">
+                                    <field name="color_count"/>
+                                    <field name="print_sides"/>
+                                    <field name="finishing_type"/>
+                                </group>
                             </group>
                         </page>
 
-                        <!-- Price Details -->
-                        <page string="Price Details">
+                        <!-- Price Calculator -->
+                        <page string="Price Calculator">
                             <group>
-                                <group>
-                                    <field name="unit_price"/>
-                                    <field name="total_price" readonly="True"/>
+                                <group string="Pricing Setup">
+                                    <field name="pricing_id"
+                                           domain="[('active', '=', True), ('company_id', '=', company_id)]"/>
+                                </group>
+                            </group>
+
+                            <group>
+                                <group string="Production Costs">
+                                    <field name="paper_cost" readonly="1"/>
+                                    <field name="ink_cost" readonly="1"/>
+                                    <field name="press_cost" readonly="1"/>
+                                    <field name="plate_cost" readonly="1"/>
+                                    <field name="finishing_cost" readonly="1"/>
+                                    <field name="wastage_cost" readonly="1"/>
+                                </group>
+
+                                <group string="Price Summary">
+                                    <field name="cost_before_profit" readonly="1"/>
+                                    <field name="profit_amount" readonly="1"/>
+                                    <field name="tax_amount" readonly="1"/>
+                                    <field name="unit_price" readonly="1"/>
+                                    <field name="total_price"
+                                           readonly="1"
+                                           class="oe_subtotal_footer"/>
                                 </group>
                             </group>
                         </page>
@@ -167,66 +184,85 @@
                         <!-- Payment Details -->
                         <page string="Payments">
                             <group>
-                                <group string="Payment Information">
+                                <group>
+                                    <field name="total_price" readonly="1"/>
                                     <field name="amount_paid"/>
-                                    <field name="balance_due" readonly="True"/>
-                                    <field name="payment_status" readonly="True"/>
                                 </group>
-                                <group string="Order Amount">
-                                    <field name="total_price" readonly="True"/>
+
+                                <group>
+                                    <field name="balance_due" readonly="1"/>
+                                    <field name="payment_status" readonly="1"/>
                                 </group>
                             </group>
                         </page>
 
-                        <!-- Design Information -->
+                        <!-- Design -->
                         <page string="Design">
                             <group>
-                                <group string="Design Approval">
+                                <group>
                                     <field name="design_status"/>
-                                    <field name="design_approved_by" readonly="True"/>
-                                    <field name="design_approval_date" readonly="True"/>
+                                    <field name="approved_by" readonly="1"/>
+                                    <field name="approved_date" readonly="1"/>
                                 </group>
                             </group>
 
-                            <group string="Design Files">
-                                <field
-                                    name="design_attachment_ids"
-                                    widget="many2many_binary"
-                                />
+                            <group string="Design Attachments">
+                                <field name="design_attachment_ids"
+                                       widget="many2many_binary"/>
                             </group>
                         </page>
 
-                        <!-- Sales Information -->
+                        <!-- Sales -->
                         <page string="Sales">
                             <group>
-                                <field name="sale_order_id" readonly="True"/>
+                                <field name="sale_order_id" readonly="1"/>
                             </group>
                         </page>
 
-                        <!-- Production Information -->
+                        <!-- Production -->
                         <page string="Production">
                             <group>
-                                <field name="production_id" readonly="True"/>
+                                <group>
+                                    <field name="production_id" readonly="1"/>
+                                    <field name="production_user_id"/>
+                                </group>
+
+                                <group>
+                                    <field name="production_notes"/>
+                                </group>
                             </group>
                         </page>
 
                         <!-- Internal Notes -->
                         <page string="Internal Notes">
-                            <field name="internal_notes"/>
+                            <field name="internal_notes"
+                                   placeholder="Enter internal notes here..."/>
                         </page>
 
                     </notebook>
 
                 </sheet>
+
+                <chatter/>
+
             </form>
         </field>
     </record>
 
     <!-- Printing Order Action -->
-    <record id="action_print_management_orders" model="ir.actions.act_window">
+    <record id="action_print_management_order" model="ir.actions.act_window">
         <field name="name">Printing Orders</field>
         <field name="res_model">print.management.order</field>
         <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first printing order.
+            </p>
+            <p>
+                Manage customer orders, printing specifications,
+                pricing, payments, design, and production.
+            </p>
+        </field>
     </record>
 
 </odoo>

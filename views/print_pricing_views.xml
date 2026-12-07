@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- Pricing Configuration List -->
+    <record id="view_print_management_pricing_list" model="ir.ui.view">
+        <field name="name">print.management.pricing.list</field>
+        <field name="model">print.management.pricing</field>
+        <field name="arch" type="xml">
+            <list string="Printing Pricing Configurations">
+                <field name="name"/>
+                <field name="company_id"/>
+                <field name="paper_cost_per_kg"/>
+                <field name="ink_cost_per_sqm_per_color"/>
+                <field name="press_cost_per_sqm_per_side"/>
+                <field name="plate_cost_per_color"/>
+                <field name="finishing_cost_per_copy"/>
+                <field name="wastage_percent"/>
+                <field name="profit_margin_percent"/>
+                <field name="tax_percent"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Pricing Configuration Form -->
+    <record id="view_print_management_pricing_form" model="ir.ui.view">
+        <field name="name">print.management.pricing.form</field>
+        <field name="model">print.management.pricing</field>
+        <field name="arch" type="xml">
+            <form string="Printing Pricing Configuration">
+
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" placeholder="Standard Printing Rates"/>
+                        </h1>
+                    </div>
+
+                    <group>
+                        <group>
+                            <field name="company_id"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+
+                        <page string="Production Rates">
+                            <group>
+                                <group string="Paper">
+                                    <field name="paper_cost_per_kg"/>
+                                </group>
+
+                                <group string="Ink">
+                                    <field name="ink_cost_per_sqm_per_color"/>
+                                </group>
+
+                                <group string="Press">
+                                    <field name="press_cost_per_sqm_per_side"/>
+                                </group>
+
+                                <group string="Plates">
+                                    <field name="plate_cost_per_color"/>
+                                </group>
+
+                                <group string="Finishing">
+                                    <field name="finishing_cost_per_copy"/>
+                                </group>
+                            </group>
+                        </page>
+
+                        <page string="Additional Charges">
+                            <group>
+                                <group>
+                                    <field name="wastage_percent"/>
+                                    <field name="profit_margin_percent"/>
+                                    <field name="tax_percent"/>
+                                </group>
+                            </group>
+                        </page>
+
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Pricing Configuration Action -->
+    <record id="action_print_management_pricing" model="ir.actions.act_window">
+        <field name="name">Pricing Configurations</field>
+        <field name="res_model">print.management.pricing</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first printing pricing configuration.
+            </p>
+            <p>
+                Configure paper, ink, press, plate, finishing,
+                wastage, profit, and tax rates.
+            </p>
+        </field>
+    </record>
+
+</odoo>

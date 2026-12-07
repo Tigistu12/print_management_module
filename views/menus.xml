@@ -1,57 +1,81 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <odoo>
 
+    <!-- Main Print Management Menu -->
     <menuitem
         id="menu_print_management_root"
         name="Print Management"
-        sequence="10"
+        sequence="30"
+        groups="base.group_user"
     />
 
-    <menuitem
-        id="menu_print_management_dashboard"
-        name="Dashboard"
-        parent="menu_print_management_root"
-        action="action_print_management_dashboard"
-        sequence="5"
-    />
-
+    <!-- Printing Orders -->
     <menuitem
         id="menu_print_management_orders"
         name="Printing Orders"
         parent="menu_print_management_root"
-        action="action_print_management_orders"
+        action="action_print_management_order"
         sequence="10"
+        groups="base.group_user"
     />
 
+    <!-- Production -->
     <menuitem
         id="menu_print_management_production"
         name="Production"
         parent="menu_print_management_root"
         action="action_print_production"
-        sequence="20"
-    />
-
-    <menuitem
-        id="menu_print_management_reporting"
-        name="Reporting"
-        parent="menu_print_management_root"
         sequence="30"
+        groups="base.group_user"
     />
 
+    <!-- Reports Parent Menu -->
+    <menuitem
+        id="menu_print_management_reports"
+        name="Reports"
+        parent="menu_print_management_root"
+        sequence="40"
+        groups="base.group_user"
+    />
+
+    <!-- Printing Order Analysis -->
     <menuitem
         id="menu_print_order_analysis"
         name="Printing Order Analysis"
-        parent="menu_print_management_reporting"
+        parent="menu_print_management_reports"
         action="action_print_order_analysis"
         sequence="10"
+        groups="base.group_user"
     />
 
+    <!-- Production Analysis -->
     <menuitem
         id="menu_print_production_analysis"
         name="Production Analysis"
-        parent="menu_print_management_reporting"
+        parent="menu_print_management_reports"
         action="action_print_production_analysis"
         sequence="20"
+        groups="base.group_user"
+    />
+
+    <!-- Dashboard -->
+    <menuitem
+        id="menu_print_management_dashboard"
+        name="Dashboard"
+        parent="menu_print_management_reports"
+        action="action_print_management_dashboard"
+        sequence="30"
+        groups="base.group_user"
+    />
+
+        <!-- Pricing Configuration -->
+    <menuitem
+        id="menu_print_management_pricing"
+        name="Pricing Configuration"
+        parent="menu_print_management_root"
+        action="action_print_management_pricing"
+        sequence="50"
+        groups="base.group_user"
     />
 
 </odoo>

@@ -47,8 +47,8 @@ class PrintProduction(models.Model):
         readonly=True,
     )
 
-    quantity = fields.Float(
-        string='Production Quantity',
+    quantity = fields.Integer(
+        string='Quantity',
         related='order_id.quantity',
         store=True,
         readonly=True,
