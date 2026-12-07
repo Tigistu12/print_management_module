@@ -54,6 +54,22 @@ class PrintProduction(models.Model):
         readonly=True,
     )
 
+    # Worker assignment
+    assigned_worker_id = fields.Many2one(
+        comodel_name='res.users',
+        string='Assigned Production Worker',
+        domain=[('share', '=', False)],
+    )
+
+    assigned_date = fields.Date(
+        string='Assignment Date',
+        readonly=True,
+    )
+
+    worker_notes = fields.Text(
+        string='Worker Instructions and Updates',
+    )
+
     state = fields.Selection(
         selection=[
             ('draft', 'Draft'),
@@ -93,11 +109,34 @@ class PrintProduction(models.Model):
 
         return super().create(vals_list)
 
+    def write(self, vals):
+        if 'assigned_worker_id' in vals:
+            for record in self:
+                if record.state != 'draft':
+                    raise UserError(
+                        'A production worker can only be assigned '
+                        'while the production order is in draft.'
+                    )
+
+            vals['assigned_date'] = fields.Date.today()
+
+        return super().write(vals)
+
     def action_start_production(self):
         for record in self:
             if record.state != 'draft':
                 raise UserError(
                     'Only draft production orders can be started.'
+                )
+
+            if not record.assigned_worker_id:
+                raise UserError(
+                    'Please assign a production worker before starting.'
+                )
+
+            if record.order_id.design_status != 'approved':
+                raise UserError(
+                    'The printing design must be approved before production.'
                 )
 
             record.write({
@@ -124,17 +163,21 @@ class PrintProduction(models.Model):
             })
 
             record.order_id.write({
-                'state': 'completed',
+                'state': 'ready_handover',
             })
 
         return True
-
 
     def action_cancel_production(self):
         for record in self:
             if record.state == 'completed':
                 raise UserError(
                     'Completed production cannot be cancelled.'
+                )
+
+            if record.state == 'cancelled':
+                raise UserError(
+                    'This production order is already cancelled.'
                 )
 
             record.write({

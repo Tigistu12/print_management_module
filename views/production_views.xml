@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <odoo>
 
+    <!-- Production List View -->
     <record id="view_print_production_list" model="ir.ui.view">
         <field name="name">print.management.production.list</field>
         <field name="model">print.management.production</field>
@@ -8,10 +9,11 @@
             <list string="Printing Production">
                 <field name="name"/>
                 <field name="order_id"/>
-                <field name="sale_order_id"/>
                 <field name="customer_id"/>
                 <field name="product_id"/>
                 <field name="quantity"/>
+                <field name="assigned_worker_id"/>
+                <field name="assigned_date"/>
                 <field name="start_date"/>
                 <field name="completion_date"/>
                 <field name="state"/>
@@ -19,6 +21,7 @@
         </field>
     </record>
 
+    <!-- Production Form View -->
     <record id="view_print_production_form" model="ir.ui.view">
         <field name="name">print.management.production.form</field>
         <field name="model">print.management.production</field>
@@ -26,6 +29,7 @@
             <form string="Printing Production">
 
                 <header>
+
                     <button
                         name="action_start_production"
                         type="object"
@@ -47,6 +51,7 @@
                         type="object"
                         string="Cancel"
                         invisible="state in ['completed', 'cancelled']"
+                        confirm="Are you sure you want to cancel this production?"
                     />
 
                     <field
@@ -54,41 +59,65 @@
                         widget="statusbar"
                         statusbar_visible="draft,in_progress,completed"
                     />
+
                 </header>
 
                 <sheet>
+
                     <div class="oe_title">
                         <h1>
                             <field name="name"/>
                         </h1>
                     </div>
 
+                    <!-- Order Information -->
                     <group>
                         <group string="Order Information">
                             <field name="order_id"/>
                             <field name="sale_order_id"/>
                             <field name="customer_id"/>
                             <field name="product_id"/>
+                            <field name="quantity"/>
                         </group>
 
                         <group string="Production Information">
-                            <field name="quantity"/>
                             <field name="start_date"/>
                             <field name="completion_date"/>
                         </group>
                     </group>
 
                     <notebook>
+
+                        <!-- Worker Assignment -->
+                        <page string="Worker Assignment">
+                            <group>
+                                <field
+                                    name="assigned_worker_id"
+                                    readonly="state != 'draft'"
+                                />
+                                <field name="assigned_date" readonly="True"/>
+                            </group>
+                        </page>
+
+                        <!-- Worker Instructions -->
+                        <page string="Worker Instructions">
+                            <field name="worker_notes"/>
+                        </page>
+
+                        <!-- Production Notes -->
                         <page string="Production Notes">
                             <field name="notes"/>
                         </page>
+
                     </notebook>
 
                 </sheet>
+
             </form>
         </field>
     </record>
 
+    <!-- Production Action -->
     <record id="action_print_production" model="ir.actions.act_window">
         <field name="name">Printing Production</field>
         <field name="res_model">print.management.production</field>
